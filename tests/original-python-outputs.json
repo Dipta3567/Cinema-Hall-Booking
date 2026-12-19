@@ -1,0 +1,215 @@
+{
+ "startup": {
+  "noShows": "No shows are available\n",
+  "entry": "",
+  "book": "The seat no : 1, 1 has been booked successfully.\nThe seat no : 1, 2 has been booked successfully.\nThe seat no : 1, 3 has been booked successfully.\n",
+  "list": "Movie Id: 1, Movie Name: Avengers: endgame, Time: 12.00PM, Hall Name: ABC\n",
+  "count": 97,
+  "available": "Seat is available in row : 0, colum : 3\nSeat is available in row : 0, colum : 4\nSeat is available in row : 0, colum : 5\nSeat is available in row : 0, colum : 6\nSeat is available in row : 0, colum : 7\nSeat is available in row : 0, colum : 8\nSeat is available in row : 0, colum : 9\nSeat is available in row : 1, colum : 0\nSeat is available in row : 1, colum : 1\nSeat is available in row : 1, colum : 2\nSeat is available in row : 1, colum : 3\nSeat is available in row : 1, colum : 4\nSeat is available in row : 1, colum : 5\nSeat is available in row : 1, colum : 6\nSeat is available in row : 1, colum : 7\nSeat is available in row : 1, colum : 8\nSeat is available in row : 1, colum : 9\nSeat is available in row : 2, colum : 0\nSeat is available in row : 2, colum : 1\nSeat is available in row : 2, colum : 2\nSeat is available in row : 2, colum : 3\nSeat is available in row : 2, colum : 4\nSeat is available in row : 2, colum : 5\nSeat is available in row : 2, colum : 6\nSeat is available in row : 2, colum : 7\nSeat is available in row : 2, colum : 8\nSeat is available in row : 2, colum : 9\nSeat is available in row : 3, colum : 0\nSeat is available in row : 3, colum : 1\nSeat is available in row : 3, colum : 2\nSeat is available in row : 3, colum : 3\nSeat is available in row : 3, colum : 4\nSeat is available in row : 3, colum : 5\nSeat is available in row : 3, colum : 6\nSeat is available in row : 3, colum : 7\nSeat is available in row : 3, colum : 8\nSeat is available in row : 3, colum : 9\nSeat is available in row : 4, colum : 0\nSeat is available in row : 4, colum : 1\nSeat is available in row : 4, colum : 2\nSeat is available in row : 4, colum : 3\nSeat is available in row : 4, colum : 4\nSeat is available in row : 4, colum : 5\nSeat is available in row : 4, colum : 6\nSeat is available in row : 4, colum : 7\nSeat is available in row : 4, colum : 8\nSeat is available in row : 4, colum : 9\nSeat is available in row : 5, colum : 0\nSeat is available in row : 5, colum : 1\nSeat is available in row : 5, colum : 2\nSeat is available in row : 5, colum : 3\nSeat is available in row : 5, colum : 4\nSeat is available in row : 5, colum : 5\nSeat is available in row : 5, colum : 6\nSeat is available in row : 5, colum : 7\nSeat is available in row : 5, colum : 8\nSeat is available in row : 5, colum : 9\nSeat is available in row : 6, colum : 0\nSeat is available in row : 6, colum : 1\nSeat is available in row : 6, colum : 2\nSeat is available in row : 6, colum : 3\nSeat is available in row : 6, colum : 4\nSeat is available in row : 6, colum : 5\nSeat is available in row : 6, colum : 6\nSeat is available in row : 6, colum : 7\nSeat is available in row : 6, colum : 8\nSeat is available in row : 6, colum : 9\nSeat is available in row : 7, colum : 0\nSeat is available in row : 7, colum : 1\nSeat is available in row : 7, colum : 2\nSeat is available in row : 7, colum : 3\nSeat is available in row : 7, colum : 4\nSeat is available in row : 7, colum : 5\nSeat is available in row : 7, colum : 6\nSeat is available in row : 7, colum : 7\nSeat is available in row : 7, colum : 8\nSeat is available in row : 7, colum : 9\nSeat is available in row : 8, colum : 0\nSeat is available in row : 8, colum : 1\nSeat is available in row : 8, colum : 2\nSeat is available in row : 8, colum : 3\nSeat is available in row : 8, colum : 4\nSeat is available in row : 8, colum : 5\nSeat is available in row : 8, colum : 6\nSeat is available in row : 8, colum : 7\nSeat is available in row : 8, colum : 8\nSeat is available in row : 8, colum : 9\nSeat is available in row : 9, colum : 0\nSeat is available in row : 9, colum : 1\nSeat is available in row : 9, colum : 2\nSeat is available in row : 9, colum : 3\nSeat is available in row : 9, colum : 4\nSeat is available in row : 9, colum : 5\nSeat is available in row : 9, colum : 6\nSeat is available in row : 9, colum : 7\nSeat is available in row : 9, colum : 8\nSeat is available in row : 9, colum : 9\n\n\n\n[X X X 0 0 0 0 0 0 0]\n[0 0 0 0 0 0 0 0 0 0]\n[0 0 0 0 0 0 0 0 0 0]\n[0 0 0 0 0 0 0 0 0 0]\n[0 0 0 0 0 0 0 0 0 0]\n[0 0 0 0 0 0 0 0 0 0]\n[0 0 0 0 0 0 0 0 0 0]\n[0 0 0 0 0 0 0 0 0 0]\n[0 0 0 0 0 0 0 0 0 0]\n[0 0 0 0 0 0 0 0 0 0]\n",
+  "grid": [
+   [
+    "booked",
+    "booked",
+    "booked",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ]
+  ]
+ },
+ "mixed": {
+  "rows": 3,
+  "cols": 4,
+  "request": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "output": "The seat no : 2, 2 has been booked successfully.\nThe seat no : 3, 4 has been booked successfully.\nThere is no seat in : 4, 1\nThere is no seat in : 1, 5\nThere is no seat in : 0, 1\nThe seat number : 2, 2 is already booked\nThe seat no : 1, 1 has been booked successfully.\n",
+  "grid": [
+   [
+    "booked",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "booked",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "booked"
+   ]
+  ],
+  "count": 9
+ },
+ "ids": {
+  "duplicate": "Show with Id 1 already exists.\n",
+  "list": "Movie Id: 1, Movie Name: A, Time: 1PM, Hall Name: H3\n",
+  "bookUnknown": "No show with id 9 exicts\n",
+  "countUnknown": [
+   "Invalid ID : 9\n",
+   -1
+  ],
+  "viewUnknown": "Invalid ID : 9\n"
+ },
+ "hallList": {
+  "h1": [
+   "X"
+  ],
+  "h2": [
+   "Y"
+  ]
+ },
+ "sameIdTwoHalls": {
+  "a": "",
+  "b": ""
+ },
+ "full": {
+  "book": "The seat no : 1, 1 has been booked successfully.\nThe seat no : 1, 2 has been booked successfully.\nThe seat no : 2, 1 has been booked successfully.\nThe seat no : 2, 2 has been booked successfully.\n",
+  "count": 0,
+  "available": "\n\n\n[X X]\n[X X]\n"
+ }
+}
