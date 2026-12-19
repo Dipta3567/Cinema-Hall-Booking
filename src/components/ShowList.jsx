@@ -1,16 +1,20 @@
 import { formatTime, listShows } from '../cinema.js';
 
 // Option 1: Available Shows List (view_show_list).
-export default function ShowList({ cinema, onPick, onManage }) {
+export default function ShowList({ cinema, onPick, onManage, isAdmin }) {
   const shows = listShows(cinema);
 
   if (shows.length === 0) {
     return (
       <div className="empty">
         <h2>No shows are available</h2>
-        <p>Add a hall and a show on the Manage tab, and it will appear here.</p>
+        <p>
+          {isAdmin
+            ? 'Add a hall and a show on the Manage tab, and it will appear here.'
+            : 'There are no shows right now. The admin adds halls and shows.'}
+        </p>
         <button type="button" className="btn primary" onClick={onManage}>
-          Go to Manage
+          {isAdmin ? 'Go to Manage' : 'Admin sign-in'}
         </button>
       </div>
     );

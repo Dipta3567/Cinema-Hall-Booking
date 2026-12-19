@@ -7,7 +7,10 @@ import { demoCinema } from '../src/cinema.js';
 
 // These tests click through the real page in a fake browser (jsdom).
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+});
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
@@ -19,6 +22,12 @@ const tab = (name) => screen.getByRole('tab', { name: new RegExp(name) });
 async function openAvengers(user) {
   render(<App />);
   await user.click(screen.getByRole('button', { name: /Pick seats for Avengers: Endgame/ }));
+}
+
+async function signInAsAdmin(user, password = 'admin123') {
+  await user.click(screen.getByRole('button', { name: 'Admin sign-in' }));
+  await user.type(screen.getByLabelText('Admin password'), password);
+  await user.click(screen.getByRole('button', { name: 'Sign in' }));
 }
 
 describe('the page', () => {
@@ -140,7 +149,7 @@ describe('the page', () => {
   it('adds a hall and a show, and refuses a duplicate show ID', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(tab('Manage'));
+    await signInAsAdmin(user);
     await user.type(screen.getByRole('textbox', { name: 'Hall name' }), 'DEF');
     const rows = screen.getByRole('textbox', { name: /^Rows/ });
     await user.clear(rows);
@@ -169,13 +178,71 @@ describe('the page', () => {
   it('can start with an empty cinema', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(tab('Manage'));
+    await signInAsAdmin(user);
     await user.click(screen.getByRole('button', { name: 'Start with an empty cinema' }));
     await user.click(screen.getByRole('button', { name: 'Yes, empty it' }));
     expect(screen.getByText('No halls yet.')).toBeTruthy();
     expect(screen.getByText(/Add a hall first/)).toBeTruthy();
     await user.click(tab('Book seats'));
     expect(screen.getByRole('heading', { name: 'No shows are available' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Go to Manage' })).toBeTruthy();
+  });
+});
+
+describe('the admin side', () => {
+  it('hides Manage from customers', () => {
+    render(<App />);
+    expect(screen.queryByRole('tab', { name: /Manage/ })).toBeNull();
+    expect(screen.getAllByRole('tab').map((t) => t.textContent.replace(/\d+$/, ''))).toEqual(['Shows', 'Book seats', 'Bookings']);
+    expect(screen.queryByRole('button', { name: 'Add hall' })).toBeNull();
+  });
+
+  it('refuses a wrong password and an empty one', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Admin sign-in' }));
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(screen.getByRole('alert').textContent).toBe('Type the admin password.');
+    await user.type(screen.getByLabelText('Admin password'), 'guess');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(screen.getByRole('alert').textContent).toBe('That password is not right. Try again.');
+    expect(screen.queryByRole('tab', { name: /Manage/ })).toBeNull();
+  });
+
+  it('opens Manage after signing in, and hides it again after signing out', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await signInAsAdmin(user);
+    expect(screen.getByRole('status').textContent).toMatch('Signed in as admin.');
+    expect(tab('Manage').getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Add hall' })).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: 'Sign out' }));
+    expect(screen.queryByRole('tab', { name: /Manage/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Add hall' })).toBeNull();
+    expect(screen.getByText('Avengers: Endgame')).toBeTruthy();
+  });
+
+  it('stays signed in after a reload in the same tab', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await signInAsAdmin(user);
+    cleanup();
+    render(<App />);
+    expect(tab('Manage')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy();
+  });
+
+  it('sends customers to the sign-in from an empty cinema', async () => {
+    const user = userEvent.setup();
+    const empty = demoCinema();
+    empty.shows = [];
+    empty.bookings = [];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(empty));
+    render(<App />);
+    expect(screen.getByText(/The admin adds halls and shows/)).toBeTruthy();
+    await user.click(screen.getAllByRole('button', { name: 'Admin sign-in' })[1]);
+    expect(screen.getByRole('heading', { name: 'Admin sign-in' })).toBeTruthy();
   });
 });
 

@@ -60,6 +60,11 @@ h3 { font-size: 18px; }
 .site-head { padding: 36px 0 12px; }
 .head-inner { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
 .head-text { flex: 1 1 420px; min-width: 0; }
+.head-account { display: flex; gap: 8px; align-items: center; margin-left: auto; padding-top: 6px; }
+.role-badge { padding: 3px 10px; border-radius: 999px; background: var(--violet-soft); border: 1px solid var(--violet); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.signin { display: grid; gap: 16px; max-width: 720px; }
+.signin h2, .demo-login h3 { margin-top: 0; }
+.demo-login code { padding: 1px 6px; border-radius: 6px; background: var(--violet-soft); color: var(--text); }
 .logo { padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; flex: none; }
 .logo svg { display: block; width: 44px; height: 44px; }
 .logo .lg-screen { fill: var(--violet); }

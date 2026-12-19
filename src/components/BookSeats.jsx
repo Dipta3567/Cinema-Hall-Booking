@@ -14,16 +14,20 @@ import {
 import SeatMap, { seatKey } from './SeatMap.jsx';
 
 // Options 2 and 3 together: view the free seats of a show and book them.
-export default function BookSeats({ cinema, showId, onShowChange, act, onManage }) {
+export default function BookSeats({ cinema, showId, onShowChange, act, onManage, isAdmin }) {
   const show = showId === null ? null : findShow(cinema, showId);
 
   if (cinema.shows.length === 0 || !show) {
     return (
       <div className="empty">
         <h2>No shows are available</h2>
-        <p>There is nothing to book yet. Add a show on the Manage tab first.</p>
+        <p>
+          {isAdmin
+            ? 'There is nothing to book yet. Add a show on the Manage tab first.'
+            : 'There is nothing to book yet. The admin adds halls and shows.'}
+        </p>
         <button type="button" className="btn primary" onClick={onManage}>
-          Go to Manage
+          {isAdmin ? 'Go to Manage' : 'Admin sign-in'}
         </button>
       </div>
     );

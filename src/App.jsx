@@ -5,20 +5,48 @@ import BookSeats from './components/BookSeats.jsx';
 import Bookings from './components/Bookings.jsx';
 import Manage from './components/Manage.jsx';
 import Notice from './components/Notice.jsx';
+import AdminSignIn from './components/AdminSignIn.jsx';
+import { loadAdminSession, saveAdminSession } from './admin.js';
 
 // The four menu options of the Python version became tabs.
+// Manage is the admin side, so it only appears after the admin signs in.
 const TABS = [
   { id: 'shows', label: 'Shows', hint: 'Option 1' },
   { id: 'book', label: 'Book seats', hint: 'Options 2 and 3' },
   { id: 'bookings', label: 'Bookings', hint: 'New' },
-  { id: 'manage', label: 'Manage', hint: 'New' },
+  { id: 'manage', label: 'Manage', hint: 'New', adminOnly: true },
 ];
 
 export default function App() {
   const { cinema, run, replace, loadNote } = useCinema();
+  const [isAdmin, setIsAdmin] = useState(loadAdminSession);
   const [tab, setTab] = useState('shows');
   const [showId, setShowId] = useState(() => cinema.shows[0]?.id ?? null);
   const [notice, setNotice] = useState(loadNote ? { tone: 'warn', text: loadNote } : null);
+
+  const tabs = TABS.filter((t) => isAdmin || !t.adminOnly);
+  // A customer who somehow lands on Manage sees the sign-in form instead.
+  const view = tab === 'manage' && !isAdmin ? 'signin' : tab;
+  const inTabs = tabs.some((t) => t.id === view);
+
+  function goManage() {
+    setTab(isAdmin ? 'manage' : 'signin');
+    setNotice(null);
+  }
+
+  function signIn() {
+    saveAdminSession(true);
+    setIsAdmin(true);
+    setTab('manage');
+    setNotice({ tone: 'ok', text: 'Signed in as admin. You can now add and remove halls and shows.', id: Date.now() });
+  }
+
+  function signOut() {
+    saveAdminSession(false);
+    setIsAdmin(false);
+    if (tab === 'manage' || tab === 'signin') setTab('shows');
+    setNotice({ tone: 'ok', text: 'Signed out of the admin side.', id: Date.now() });
+  }
 
   // Runs one rule from cinema.js and shows its message.
   function act(fn, ...args) {
@@ -37,7 +65,7 @@ export default function App() {
     const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (!step) return;
     e.preventDefault();
-    const next = TABS[(index + step + TABS.length) % TABS.length];
+    const next = tabs[(index + step + tabs.length) % tabs.length];
     setTab(next.id);
     document.getElementById(`tab-${next.id}`)?.focus();
   }
@@ -67,20 +95,34 @@ export default function App() {
             <h1>Welcome to {cinema.name}</h1>
             <p className="lede">See what's showing, pick your seats on the seat map and book them in one go. Everything is saved in this browser.</p>
           </div>
+          <div className="head-account">
+            {isAdmin ? (
+              <>
+                <span className="role-badge">Admin</span>
+                <button type="button" className="btn small" onClick={signOut}>
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <button type="button" className="btn small ghost" onClick={goManage}>
+                Admin sign-in
+              </button>
+            )}
+          </div>
         </div>
       </header>
 
       <main id="main" className="wrap">
         <nav className="tabs" role="tablist" aria-label="Menu">
-          {TABS.map((t, i) => (
+          {tabs.map((t, i) => (
             <button
               key={t.id}
               id={`tab-${t.id}`}
               type="button"
               role="tab"
-              aria-selected={tab === t.id}
+              aria-selected={view === t.id}
               aria-controls={`panel-${t.id}`}
-              tabIndex={tab === t.id ? 0 : -1}
+              tabIndex={(inTabs ? view : tabs[0].id) === t.id ? 0 : -1}
               className="tab"
               onClick={() => {
                 setTab(t.id);
@@ -96,9 +138,15 @@ export default function App() {
 
         <Notice notice={notice} onClose={() => setNotice(null)} />
 
-        <section id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} className="panel">
-          {tab === 'shows' && <ShowList cinema={cinema} onPick={openSeats} onManage={() => setTab('manage')} />}
-          {tab === 'book' && (
+        <section
+          id={`panel-${view}`}
+          role={inTabs ? 'tabpanel' : 'region'}
+          aria-labelledby={inTabs ? `tab-${view}` : undefined}
+          aria-label={inTabs ? undefined : 'Admin sign-in'}
+          className="panel"
+        >
+          {view === 'shows' && <ShowList cinema={cinema} onPick={openSeats} onManage={goManage} isAdmin={isAdmin} />}
+          {view === 'book' && (
             <BookSeats
               cinema={cinema}
               showId={currentId}
@@ -107,11 +155,13 @@ export default function App() {
                 setNotice(null);
               }}
               act={act}
-              onManage={() => setTab('manage')}
+              onManage={goManage}
+              isAdmin={isAdmin}
             />
           )}
-          {tab === 'bookings' && <Bookings cinema={cinema} act={act} onBook={() => setTab('book')} />}
-          {tab === 'manage' && <Manage cinema={cinema} act={act} replace={replace} setNotice={setNotice} />}
+          {view === 'bookings' && <Bookings cinema={cinema} act={act} onBook={() => setTab('book')} />}
+          {view === 'manage' && <Manage cinema={cinema} act={act} replace={replace} setNotice={setNotice} />}
+          {view === 'signin' && <AdminSignIn onSignIn={signIn} onCancel={() => setTab('shows')} />}
         </section>
       </main>
 
