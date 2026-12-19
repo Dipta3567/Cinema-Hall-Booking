@@ -2,6 +2,8 @@
 
 A browser-based cinema hall booking app with a clickable seat map, built with React and Vite.
 
+**🎬 Live demo: [cinema-hall-booking.diptadhor2002.workers.dev](https://cinema-hall-booking.diptadhor2002.workers.dev/)** (hosted on Cloudflare Workers)
+
 Visitors browse the current shows, open a show, pick seats on an interactive seat map and book them in one step. Each booking gets a code and can be cancelled. An admin tab adds and removes halls and shows. All data is stored in the browser's local storage, so no server or database is needed.
 
 > **Practice project.** There are no real tickets, payments or user accounts. Bookings live only in the browser that made them, and anyone using that browser can see them.
@@ -72,8 +74,8 @@ Visitors browse the current shows, open a show, pick seats on an interactive sea
    ```
 3. Clone the repository and install the dependencies:
    ```powershell
-   git clone <your-repo-url> cinema-hall
-   cd cinema-hall
+   git clone https://github.com/Dipta3567/Cinema-Hall-Booking.git
+   cd Cinema-Hall-Booking
    npm install
    ```
 
@@ -87,8 +89,8 @@ Visitors browse the current shows, open a show, pick seats on an interactive sea
    ```
 3. Clone the repository and install the dependencies:
    ```bash
-   git clone <your-repo-url> cinema-hall
-   cd cinema-hall
+   git clone https://github.com/Dipta3567/Cinema-Hall-Booking.git
+   cd Cinema-Hall-Booking
    npm install
    ```
 
